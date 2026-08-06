@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ulangan Harian — Pendidikan Pancasila Kelas XII Bab 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#7A1F2B;
+    --maroon-dark:#551620;
+    --gold:#B8892B;
+    --cream:#F4EFE4;
+    --paper:#FBF8F1;
+    --ink:#2B2420;
+    --ink-soft:#5C534A;
+    --green-ok:#3C6E47;
+    --red-no:#A6362C;
+    --line:#DED2B8;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    background-image:
+      radial-gradient(circle at 15% 8%, rgba(122,31,43,0.06), transparent 40%),
+      radial-gradient(circle at 90% 90%, rgba(184,137,43,0.08), transparent 45%);
+    color:var(--ink);
+    font-family:'Source Sans 3', sans-serif;
+    min-height:100vh;
+    line-height:1.5;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:28px 20px 80px;}
+  .topbar{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-bottom:18px;margin-bottom:22px;border-bottom:2px solid var(--maroon);
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand-mark{
+    width:40px;height:40px;border-radius:50%;
+    background:var(--maroon);color:var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-weight:700;font-size:18px;
+    flex-shrink:0;
+    box-shadow:0 0 0 3px var(--gold) inset;
+  }
+  .brand-text .eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--maroon);font-weight:500;
+  }
+  .brand-text h1{
+    font-family:'Fraunces',serif;font-size:20px;margin:2px 0 0;font-weight:600;color:var(--maroon-dark);
+  }
+  .link-btn{
+    background:none;border:none;color:var(--ink-soft);font-family:'Source Sans 3',sans-serif;
+    font-size:13px;text-decoration:underline;cursor:pointer;padding:4px;
+  }
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:4px;
+    padding:32px;box-shadow:0 1px 3px rgba(43,36,32,0.06);
+  }
+  h2.section-title{
+    font-family:'Fraunces',serif;font-size:26px;font-weight:600;color:var(--maroon-dark);
+    margin:0 0 6px;
+  }
+  .sub{color:var(--ink-soft);font-size:14.5px;margin:0 0 26px;}
+  label.field-label{
+    display:block;font-size:12.5px;font-weight:600;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px;
+  }
+  input[type=text]{
+    width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:3px;
+    font-size:16px;font-family:'Source Sans 3',sans-serif;background:#fff;color:var(--ink);
+    margin-bottom:20px;
+  }
+  input[type=text]:focus{outline:none;border-color:var(--maroon);}
+  .btn-primary{
+    background:var(--maroon);color:var(--cream);border:none;border-radius:3px;
+    padding:14px 26px;font-size:16px;font-weight:600;font-family:'Source Sans 3',sans-serif;
+    cursor:pointer;transition:background .15s ease;
+  }
+  .btn-primary:hover{background:var(--maroon-dark);}
+  .btn-primary:disabled{background:#B9AF9E;cursor:not-allowed;}
+  .btn-secondary{
+    background:transparent;color:var(--maroon);border:1.5px solid var(--maroon);border-radius:3px;
+    padding:11px 22px;font-size:14.5px;font-weight:600;cursor:pointer;font-family:'Source Sans 3',sans-serif;
+  }
+  .btn-secondary:hover{background:rgba(122,31,43,0.06);}
+  .info-line{
+    display:flex;gap:18px;margin-top:4px;margin-bottom:22px;flex-wrap:wrap;
+  }
+  .info-chip{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);
+    border:1px solid var(--line);border-radius:20px;padding:5px 12px;background:#fff;
+  }
+  /* QUIZ SCREEN */
+  .quiz-head{
+    display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;
+  }
+  .quiz-student{font-size:13px;color:var(--ink-soft);}
+  .quiz-student b{color:var(--ink);}
+  .progress-track{
+    height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin:14px 0 26px;
+  }
+  .progress-fill{height:100%;background:var(--gold);transition:width .25s ease;}
+  .qcard{
+    border-top:3px solid var(--maroon);background:#fff;border-radius:2px;
+    padding:24px 26px;margin-bottom:20px;box-shadow:0 1px 4px rgba(43,36,32,0.05);
+  }
+  .qmeta{
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);
+    text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;font-weight:600;
+  }
+  .qtext{font-size:16px;color:var(--ink);margin-bottom:16px;white-space:pre-line;}
+  .opt{
+    display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:3px;
+    border:1.5px solid var(--line);margin-bottom:8px;cursor:pointer;transition:border-color .12s,background .12s;
+  }
+  .opt:hover{border-color:var(--gold);}
+  .opt.selected{border-color:var(--maroon);background:rgba(122,31,43,0.05);}
+  .opt input{margin-top:3px;flex-shrink:0;accent-color:var(--maroon);}
+  .opt .opt-key{font-weight:700;color:var(--maroon-dark);min-width:16px;}
+  .bs-block{margin-bottom:14px;padding-bottom:14px;border-bottom:1px dashed var(--line);}
+  .bs-block:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .bs-text{font-size:15px;margin-bottom:10px;}
+  .bs-choices{display:flex;gap:10px;}
+  .bs-choice{
+    flex:1;text-align:center;padding:9px;border:1.5px solid var(--line);border-radius:3px;
+    cursor:pointer;font-weight:600;font-size:14px;transition:.12s;
+  }
+  .bs-choice.selected-benar{border-color:var(--green-ok);background:rgba(60,110,71,0.08);color:var(--green-ok);}
+  .bs-choice.selected-salah{border-color:var(--red-no);background:rgba(166,54,44,0.08);color:var(--red-no);}
+  .nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;}
+  .unanswered-note{font-size:13px;color:var(--red-no);margin-bottom:14px;}
+  /* TIMER */
+  .timer-badge{
+    font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:600;color:var(--maroon-dark);
+    background:#fff;border:1.5px solid var(--gold);border-radius:20px;padding:5px 14px;
+    letter-spacing:.03em;white-space:nowrap;
+  }
+  .timer-badge.warn{color:var(--red-no);border-color:var(--red-no);background:rgba(166,54,44,0.08);}
+  /* MENU SOAL (question navigator) */
+  .qnav-toggle{
+    background:none;border:1.5px solid var(--maroon);color:var(--maroon);border-radius:20px;
+    font-size:12.5px;font-weight:600;padding:5px 13px;cursor:pointer;font-family:'Source Sans 3',sans-serif;
+  }
+  .qnav-toggle:hover{background:rgba(122,31,43,0.06);}
+  .qnav-panel{
+    background:#fff;border:1px solid var(--line);border-radius:4px;padding:16px;margin-bottom:18px;
+  }
+  .qnav-panel-title{
+    font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;
+    color:var(--ink-soft);margin-bottom:10px;font-weight:600;
+  }
+  .qnav-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;}
+  .qnav-btn{
+    aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+    border:1.5px solid var(--line);border-radius:3px;background:var(--paper);
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:var(--ink-soft);
+    cursor:pointer;transition:.12s;
+  }
+  .qnav-btn:hover{border-color:var(--gold);}
+  .qnav-btn.answered{border-color:var(--green-ok);background:rgba(60,110,71,0.1);color:var(--green-ok);}
+  .qnav-btn.current{border-color:var(--maroon);background:var(--maroon);color:#fff;}
+  .qnav-legend{display:flex;gap:16px;margin-top:12px;flex-wrap:wrap;}
+  .qnav-legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-soft);}
+  .qnav-legend-swatch{width:13px;height:13px;border-radius:2px;border:1.5px solid var(--line);flex-shrink:0;}
+  .qnav-legend-swatch.answered{border-color:var(--green-ok);background:rgba(60,110,71,0.1);}
+  .qnav-legend-swatch.current{border-color:var(--maroon);background:var(--maroon);}
+  @media (max-width:600px){
+    .qnav-grid{grid-template-columns:repeat(6,1fr);}
+  }
+  /* RESULT SCREEN */
+  .score-big{
+    font-family:'Fraunces',serif;font-size:64px;font-weight:700;color:var(--maroon-dark);line-height:1;
+  }
+  .score-label{font-size:13px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;}
+  .breakdown{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:26px 0;}
+  .bd-item{background:#fff;border:1px solid var(--line);border-radius:4px;padding:16px;text-align:center;}
+  .bd-item .n{font-family:'Fraunces',serif;font-size:26px;color:var(--maroon-dark);font-weight:600;}
+  .bd-item .l{font-size:12px;color:var(--ink-soft);margin-top:2px;}
+  .saved-note{
+    font-size:13.5px;color:var(--green-ok);background:rgba(60,110,71,0.08);
+    border:1px solid rgba(60,110,71,0.3);border-radius:3px;padding:10px 14px;margin-top:18px;
+  }
+  /* TEACHER SCREEN */
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:18px;}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;}
+  th{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;color:var(--ink-soft);letter-spacing:.05em;}
+  tr:hover td{background:rgba(122,31,43,0.03);}
+  .teacher-toolbar{display:flex;gap:10px;margin-bottom:6px;flex-wrap:wrap;}
+  .empty-note{color:var(--ink-soft);font-size:14px;padding:20px 0;text-align:center;}
+  .shared-warning{
+    font-size:12.5px;color:var(--ink-soft);background:#fff;border:1px dashed var(--line);
+    padding:10px 12px;border-radius:3px;margin-top:14px;
+  }
+  @media (max-width:600px){
+    .wrap{padding:18px 14px 60px;}
+    .card{padding:22px 18px;}
+    .breakdown{grid-template-columns:1fr;}
+    .bs-choices{flex-direction:column;}
+    .score-big{font-size:48px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">PP</div>
+      <div class="brand-text">
+        <div class="eyebrow">Pendidikan Pancasila · Kelas XII</div>
+        <h1>Ulangan Harian — Bab 1</h1>
+      </div>
+    </div>
+  </div>
+
+  <div id="app"></div>
+</div>
+
+<script>
+/* =========================================================
+   BANK SOAL — 55 butir (25 PG, 15 PG Kompleks B/S, 15 MCMA)
+   ========================================================= */
+const BANK = [
+// ---------- BAGIAN A: PILIHAN GANDA (id 1-25) ----------
+{id:1,type:'pg',text:'Nilai yang mencerminkan penerapan Sila Pertama Pancasila dalam kehidupan berbangsa dan bernegara yang majemuk ditunjukkan oleh tindakan...',options:[
+ {k:'A',t:'Menghormati dan memberikan kebebasan kepada pemeluk agama lain untuk menjalankan ibadah sesuai keyakinannya.'},
+ {k:'B',t:'Mengutamakan kepentingan pribadi dan kelompok agama mayoritas di atas kepentingan umum.'},
+ {k:'C',t:'Melakukan musyawarah untuk mufakat hanya dengan anggota kelompok yang memiliki agama sejenis.'},
+ {k:'D',t:'Membatasi ruang publik bagi umat beragama minoritas untuk menjaga stabilitas keamanan lokal.'},
+ {k:'E',t:'Menjadikan ajaran agama pribadi sebagai dasar tunggal penyusunan undang-undang di Indonesia.'}],answer:'A'},
+{id:2,type:'pg',text:'Perilaku di bawah ini yang paling mencerminkan pengamalan Sila Kedua Pancasila ("Kemanusiaan yang Adil dan Beradab") dalam masyarakat adalah...',options:[
+ {k:'A',t:'Membantu korban bencana alam secara universal tanpa memandang latar belakang SARA dan status sosial.'},
+ {k:'B',t:'Memberikan bantuan kemanusiaan khusus kepada kerabat dekat atau sanak keluarga saja.'},
+ {k:'C',t:'Menghormati hak asasi manusia hanya kepada kelompok masyarakat yang memberikan kontribusi ekonomi.'},
+ {k:'D',t:'Membela hak pribadi secara mutlak walaupun merugikan hak masyarakat umum.'},
+ {k:'E',t:'Mengutamakan hak-hak eksklusif kelompok elite di atas hak-hak dasar rakyat jelata.'}],answer:'A'},
+{id:3,type:'pg',text:'Wujud nyata dari nilai Sila Ketiga Pancasila dalam menjaga keutuhan Negara Kesatuan Republik Indonesia di tengah era globalisasi adalah...',options:[
+ {k:'A',t:'Menggunakan keberagaman budaya nasional sebagai modal sosial untuk memperkuat persatuan dan identitas bangsa.'},
+ {k:'B',t:'Berpartisipasi aktif hanya dalam kegiatan sosial yang diselenggarakan oleh suku bangsa sendiri.'},
+ {k:'C',t:'Menghilangkan seluruh perbedaan kedaerahan secara paksa demi terciptanya keseragaman budaya.'},
+ {k:'D',t:'Mendorong persaingan antarsuku dan antarbudaya untuk membuktikan keunggulan budaya daerah tertentu.'},
+ {k:'E',t:'Mengabaikan pembangunan di daerah terluar demi memfokuskan pusat pertumbuhan ekonomi di Pulau Jawa.'}],answer:'A'},
+{id:4,type:'pg',text:'Pelaksanaan nilai kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam musyawarah/perwakilan ditunjukkan melalui...',options:[
+ {k:'A',t:'Membuat keputusan publik berdasarkan kesepakatan bersama (mufakat) yang saling menghargai pendapat.'},
+ {k:'B',t:'Mengutamakan keputusan suara mayoritas secara mutlak tanpa mendengarkan pertimbangan kelompok minoritas.'},
+ {k:'C',t:'Menyelesaikan perbedaan pendapat dengan cara memaksakan kehendak pimpinan rapat.'},
+ {k:'D',t:'Menghindari diskusi publik secara langsung agar tidak terjadi perdebatan dan perbedaan argumen.'},
+ {k:'E',t:'Mengambil keputusan secara sepihak untuk mempercepat waktu pelaksanaan program kerja.'}],answer:'A'},
+{id:5,type:'pg',text:'Salah satu bentuk penerapan Sila Kelima Pancasila ("Keadilan Sosial bagi Seluruh Rakyat Indonesia") dalam pengelolaan kekayaan alam adalah...',options:[
+ {k:'A',t:'Mengelola sumber daya alam secara adil, merata, dan berkelanjutan untuk kemakmuran seluruh rakyat.'},
+ {k:'B',t:'Membiarkan perusahaan asing dan oligarki menguasai aset vital tanpa regulasi dan pengawasan ketat.'},
+ {k:'C',t:'Mengalokasikan anggaran pembangunan hanya pada wilayah-wilayah yang memberikan keuntungan investasi terbesar.'},
+ {k:'D',t:'Membagikan bantuan sosial hanya kepada kelompok masyarakat yang mendukung pemerintah.'},
+ {k:'E',t:'Menunda pemerataan pembangunan ekonomi demi mengejar pertumbuhan angka statistik efisiensi belaka.'}],answer:'A'},
+{id:6,type:'pg',text:'Pancasila dinyatakan sebagai kekuatan utama yang dimiliki oleh bangsa Indonesia dalam kancah dunia karena...',options:[
+ {k:'A',t:'Pancasila mampu menyatukan keberagaman bangsa serta menjadi filosofi pemersatu (philosophische grondslag) yang kokoh.'},
+ {k:'B',t:'Pancasila mewajibkan revolusi fisik secara terus-menerus terhadap negara luar.'},
+ {k:'C',t:'Pancasila mengutamakan hak individual kebebasan mutlak di atas norma negara.'},
+ {k:'D',t:'Pancasila membebankan seluruh kewajiban pengelolaan ekonomi kepada sektor swasta semata.'},
+ {k:'E',t:'Pancasila mengharuskan formalitas lambang negara disimbolkan tanpa penghayatan nilai dasar.'}],answer:'A'},
+{id:7,type:'pg',text:'Fenomena "Bonus Demografi" yang dialami Indonesia pada periode 2020–2035 merupakan sebuah peluang besar karena...',options:[
+ {k:'A',t:'Proporsi jumlah penduduk usia produktif (15–64 tahun) lebih besar dibandingkan usia tidak produktif.'},
+ {k:'B',t:'Jumlah penduduk usia lanjut (lansia) mengalami peningkatan drastis sehingga anggaran kesehatan naik.'},
+ {k:'C',t:'Tingkat kelahiran yang sangat rendah memicu penurunan jumlah angkatan kerja nasional.'},
+ {k:'D',t:'Pemerintah memberikan bantuan insentif uang secara gratis kepada seluruh warga negara berusia muda.'},
+ {k:'E',t:'Penurunan jumlah tenaga kerja terampil diimbangi oleh lonjakan tenaga kerja asing.'}],answer:'A'},
+{id:8,type:'pg',text:'Ancaman ideologis individualisme di era kemajuan teknologi digital dapat merusak tata nilai Pancasila karena...',options:[
+ {k:'A',t:'Individualisme mendorong kebebasan dan kepentingan pribadi di atas kepedulian sosial dan semangat gotong royong.'},
+ {k:'B',t:'Individualisme memprioritaskan kepentingan musyawarah kelompok daripada hak memilih pribadi.'},
+ {k:'C',t:'Individualisme menolak penggunaan teknologi modern dalam transaksi ekonomi.'},
+ {k:'D',t:'Individualisme mewajibkan seluruh masyarakat untuk hidup berkesederhanaan.'},
+ {k:'E',t:'Individualisme memperkuat solidaritas komunal dan integrasi antarwarga di pedesaan.'}],answer:'A'},
+{id:9,type:'pg',text:'Keberadaan posisi strategis geografis Indonesia di antara dua benua dan dua samudra menjadi peluang ekonomi global apabila...',options:[
+ {k:'A',t:'Indonesia memanfaatkannya sebagai jalur utama logistik maritim internasional dan pusat perdagangan global.'},
+ {k:'B',t:'Indonesia menutup seluruh akses pelabuhan laut bagi kapal-kapal asing demi mencegah pengaruh luar.'},
+ {k:'C',t:'Indonesia hanya berfokus pada ekspor bahan mentah tanpa melakukan pengolahan industri di dalam negeri.'},
+ {k:'D',t:'Indonesia mengabaikan pertahanan maritim dan menyerahkan navigasi laut kepada negara tetangga.'},
+ {k:'E',t:'Indonesia bergantung sepenuhnya pada impor barang konsumsi dari negara-negara maju.'}],answer:'A'},
+{id:10,type:'pg',text:'Faktor utama yang menjadi kelemahan internal bangsa Indonesia dalam meningkatkan daya saing ekonomi digital di kancah global adalah...',options:[
+ {k:'A',t:'Masih rendahnya kualitas pemerataan pendidikan, etos kerja, serta literasi inovasi dan teknologi.'},
+ {k:'B',t:'Terlalu banyaknya sumber daya alam yang melimpah di wilayah darat dan laut.'},
+ {k:'C',t:'Kuatnya rasa persatuan dan nilai gotong royong masyarakat tradisional di pedesaan.'},
+ {k:'D',t:'Besarnya porsi investasi dalam negeri pada sektor riset dan pengembangan tinggi.'},
+ {k:'E',t:'Tingginya kebiasaan masyarakat dalam mengonsumsi produk-produk lokal buatan dalam negeri.'}],answer:'A'},
+{id:11,type:'pg',text:'Dampak negatif dari derasnya arus globalisasi di bidang sosial budaya yang menjadi tantangan nilai Pancasila adalah...',options:[
+ {k:'A',t:'Penetrasi budaya asing yang memicu gaya hidup hedonisme, konsumerisme, dan kebiasaan luntur nilai kearifan lokal.'},
+ {k:'B',t:'Semakin meningkatnya apresiasi generasi muda terhadap seni dan tarian tradisional daerah.'},
+ {k:'C',t:'Menguatnya rasa nasionalisme dan kebanggaan terhadap penggunaan bahasa Indonesia.'},
+ {k:'D',t:'Meningkatnya rasa toleransi antarumat beragama di daerah perkotaan.'},
+ {k:'E',t:'Tumbuhnya industri kreatif berbasis kebudayaan lokal di pasar internasional.'}],answer:'A'},
+{id:12,type:'pg',text:'Kedudukan Pancasila sebagai "Filter" atau penyaring di era globalisasi berarti...',options:[
+ {k:'A',t:'Pancasila digunakan untuk menyaring dan menyerap nilai luar yang positif serta menolak nilai asing yang bertentangan dengan kepribadian bangsa.'},
+ {k:'B',t:'Pancasila menolak seluruh perkembangan ilmu pengetahuan dan teknologi yang berasal dari negara Barat.'},
+ {k:'C',t:'Pancasila mewajibkan masyarakat untuk mengadopsi seluruh budaya asing demi kemajuan zaman.'},
+ {k:'D',t:'Pancasila menutup hubungan diplomatik dengan negara-negara kapitalis dan liberal.'},
+ {k:'E',t:'Pancasila menggantikan peran agama dan tradisi lokal dalam kehidupan bermasyarakat.'}],answer:'A'},
+{id:13,type:'pg',text:'Upaya terbaik yang dapat dilakukan generasi muda untuk memanfaatkan peluang era globalisasi tanpa kehilangan identitas nasional adalah...',options:[
+ {k:'A',t:'Menguasai ilmu pengetahuan dan teknologi modern sambil tetap memegang teguh nilai moral Pancasila dan budaya lokal.'},
+ {k:'B',t:'Meninggalkan budaya daerah karena dianggap kuno dan menggantinya dengan tren budaya Barat.'},
+ {k:'C',t:'Menolak penggunaan internet dan media sosial agar terhindar dari pemikiran radikal asing.'},
+ {k:'D',t:'Mengutamakan penggunaan barang-barang impor super mahal demi gengsi kehidupan sosial.'},
+ {k:'E',t:'Fokus mengejar keuntungan pribadi tanpa peduli pada masalah kemiskinan di sekitar.'}],answer:'A'},
+{id:14,type:'pg',text:'Perhatikan contoh kegiatan berikut:\n1) Kompleks Puja Mandala di Bali tempat berdirinya lima rumah ibadah berdampingan dengan damai.\n2) Gerakan mahasiswa menggalang dana dan donor darah untuk bantuan bencana alam.\n3) Gerakan pemuda mengkampanyekan kebanggaan memakai produk dalam negeri.\n4) Pelaksanaan Pemilu secara langsung, umum, bebas, rahasia, jujur, dan adil.\n5) Pembagian bantuan program keluarga harapan (PKH) secara adil tepat sasaran.\nKegiatan yang secara spesifik mencerminkan nilai Sila Kedua (Kemanusiaan) ditunjukkan oleh nomor...',options:[
+ {k:'A',t:'1) dan 3)'},{k:'B',t:'2) dan 5)'},{k:'C',t:'2) saja'},{k:'D',t:'3) dan 4)'},{k:'E',t:'4) dan 5)'}],answer:'B'},
+{id:15,type:'pg',text:'Tindakan berikut yang merupakan ancaman langsung terhadap Sila Ketiga Pancasila di era kemajuan informasi digital adalah...',options:[
+ {k:'A',t:'Penyebaran ujaran kebencian (hatred speech) dan berita bohong (hoaks) bertema SARA yang berpotensi memecah belah bangsa.'},
+ {k:'B',t:'Penggunaan platform e-commerce untuk memasarkan kerajinan tangan khas daerah ke luar negeri.'},
+ {k:'C',t:'Pelaksanaan pembelajaran jarak jauh berbasis aplikasi online di sekolah.'},
+ {k:'D',t:'Musyawarah warga desa yang dilakukan secara hybrid melalui jejaring pesan singkat.'},
+ {k:'E',t:'Penggalangan dana swadaya masyarakat untuk perbaikan fasilitas ibadah.'}],answer:'A'},
+{id:16,type:'pg',text:'Tradisi "Mappalette Bola" (pindah rumah kayu) di Sulawesi Selatan di mana warga gotong royong mengangkat rumah bersama-sama mencerminkan pengamalan Pancasila yaitu Sila...',options:[
+ {k:'A',t:'Ketiga (Persatuan Indonesia) dan Sila Keadilan/Gotong Royong.'},
+ {k:'B',t:'Pertama (Ketuhanan Yang Maha Esa) secara dominan.'},
+ {k:'C',t:'Kedua dalam lingkup hukum peradilan formal.'},
+ {k:'D',t:'Keempat dalam bentuk pemungutan suara (voting).'},
+ {k:'E',t:'Kelima dalam aspek kapitalisme pasar bebas.'}],answer:'A'},
+{id:17,type:'pg',text:'Nilai Pancasila yang bersifat konkrit, dinamis, serta dapat berubah dan berkembang sesuai tuntutan zaman tanpa mengubah nilai dasarnya disebut nilai...',options:[
+ {k:'A',t:'Praktis'},{k:'B',t:'Dasar'},{k:'C',t:'Instrumental'},{k:'D',t:'Ekstrinsik'},{k:'E',t:'Intrinsik'}],answer:'A'},
+{id:18,type:'pg',text:'Ketika terjadi konflik antara jadwal rapat karang taruna persiapan gotong royong desa dengan acara pribadi bersepeda bersama teman, kewajiban warga yang bernilai Pancasila adalah...',options:[
+ {k:'A',t:'Mengubah jadwal bersepeda dan mendahulukan partisipasi dalam kegiatan gotong royong demi kepentingan bersama.'},
+ {k:'B',t:'Memilih bersepeda karena janji pribadi sudah dibuat lebih awal daripada musyawarah desa.'},
+ {k:'C',t:'Membatalkan kedua kegiatan tersebut agar merasa adil bagi diri sendiri.'},
+ {k:'D',t:'Memaksa pengurus warga untuk mengundur jadwal kerja bakti sesuai keinginan pribadi.'},
+ {k:'E',t:'Hadir di lokasi kerja bakti sebentar lalu pergi tanpa meminta izin kepada ketua RT.'}],answer:'A'},
+{id:19,type:'pg',text:'Tantangan serius berupa tingginya angka food waste (sampah sisa makanan) di Indonesia dapat diatasi melalui penanaman nilai Pancasila Sila Kelima berupa perilaku...',options:[
+ {k:'A',t:'Gaya hidup hemat, tidak berlebihan, dan bijak dalam mengonsumsi makanan serta peduli sesama.'},
+ {k:'B',t:'Membeli makanan impor bernilai tinggi untuk meningkatkan citra rasa kebangsaan.'},
+ {k:'C',t:'Menyerahkan seluruh pengelolaan sampah ke TPA tanpa mengubah kebiasaan konsumsi.'},
+ {k:'D',t:'Membiarkan bisnis rumah makan membuang sisa makanan tanpa pengolahan komposting.'},
+ {k:'E',t:'Membatasi konsumsi pangan masyarakat berpendapatan rendah secara ketat.'}],answer:'A'},
+{id:20,type:'pg',text:'Upaya pemberantasan korupsi yang dimulai dari kesadaran diri sendiri sesuai nilai keadilan Pancasila ditunjukkan oleh perilaku...',options:[
+ {k:'A',t:'Jujur dalam mengelola uang kas kelas, hidup sederhana, dan tidak menyalahgunakan fasilitas untuk kepentingan pribadi.'},
+ {k:'B',t:'Menggunakan kendaraan dinas orang tua untuk pergi berlibur bersama teman-teman sekolah.'},
+ {k:'C',t:'Memberikan hadiah makanan kepada guru agar mendapatkan keringanan nilai ujian.'},
+ {k:'D',t:'Membeli barang-barang mewah dari uang saku sekolah demi terlihat mampu.'},
+ {k:'E',t:'Membiarkan teman mencontek saat ujian sebagai bentuk solidaritas pertemanan.'}],answer:'A'},
+{id:21,type:'pg',text:'Kekayaan sumber daya alam (SDA) Indonesia seperti nikel dan kelapa sawit dapat berbalik menjadi kelemahan bangsa apabila...',options:[
+ {k:'A',t:'Eksploitasi dilakukan secara serakah tanpa memperhatikan kelestarian lingkungan dan hilirisasi industri.'},
+ {k:'B',t:'Dikelola secara mandiri dengan teknologi tinggi berwawasan lingkungan.'},
+ {k:'C',t:'Digunakan untuk mendanai riset pendidikan dan riset kesehatan masyarakat.'},
+ {k:'D',t:'Diolah menjadi produk jadi bernilai tambah ekspor tinggi oleh BUMN.'},
+ {k:'E',t:'Dijadikan cadangan strategis energi hijau masa depan bangsa.'}],answer:'A'},
+{id:22,type:'pg',text:'Sikap nasionalisme positif yang tepat ditunjukkan oleh generasi milenial dalam menghadapi gempuran budaya pop asing adalah...',options:[
+ {k:'A',t:'Menjadikan nilai budaya asing sebagai wawasan tanpa menghilangkan rasa bangga terhadap identitas budaya Indonesia.'},
+ {k:'B',t:'Membenci seluruh karya seni musik dan film yang berasal dari luar negeri.'},
+ {k:'C',t:'Meniru secara menyeluruh gaya busana dan norma sosial asing di lingkungan perkotaan.'},
+ {k:'D',t:'Menuntut pemerintah untuk melarang akses siaran televisi luar negeri di Indonesia.'},
+ {k:'E',t:'Menganggap budaya daerah sendiri sudah ketinggalan zaman dan tidak relevan.'}],answer:'A'},
+{id:23,type:'pg',text:'Peran Indonesia dalam forum internasional seperti ASEAN dan G20 yang berlandaskan Sila Kedua dan Ketiga Pancasila adalah...',options:[
+ {k:'A',t:'Aktif memperjuangkan perdamaian dunia, kesetaraan antarbangsa, dan kerja sama ekonomi saling menguntungkan.'},
+ {k:'B',t:'Memihak pada salah satu blok pakta pertahanan militer negara adidaya.'},
+ {k:'C',t:'Memanfaatkan forum dunia hanya untuk meminjam dana utang luar negeri.'},
+ {k:'D',t:'Menolak keputusan perdamaian PBB jika tidak menguntungkan finansial Indonesia.'},
+ {k:'E',t:'Mengisolasi diri dari diplomasi internasional agar modal nasional tidak terserap.'}],answer:'A'},
+{id:24,type:'pg',text:'Karakter dasar Pancasila sebagai ideologi terbuka (open ideology) memiliki makna bahwa Pancasila...',options:[
+ {k:'A',t:'Mampu berinteraksi secara dinamis dengan perkembangan zaman tanpa merubah nilai-nilai dasarnya.'},
+ {k:'B',t:'Dapat diubah pasal-pasalnya sesuai dengan keinginan presiden yang sedang menjabat.'},
+ {k:'C',t:'Bebas ditafsirkan oleh siapa pun tanpa merujuk pada Konstitusi UUD 1945.'},
+ {k:'D',t:'Menerima ideologi komunitarianisme dan liberalisme secara utuh tanpa seleksi.'},
+ {k:'E',t:'Hanya berlaku efektif ketika kondisi negara dalam keadaan darurat militer.'}],answer:'A'},
+{id:25,type:'pg',text:'Salah satu langkah konkrit pemerintah dalam menguatkan daya saing SDM Indonesia dalam era Bonus Demografi adalah...',options:[
+ {k:'A',t:'Peningkatan mutu pendidikan vokasi, pelatihan digital, dan penguatan karakter berlandaskan Pancasila.'},
+ {k:'B',t:'Menutup akses beasiswa luar negeri bagi lulusan SMA dan sarjana muda.'},
+ {k:'C',t:'Meningkatkan jam kerja tanpa memberikan upah yang sesuai dengan standar hidup layak.'},
+ {k:'D',t:'Mengurangi alokasi anggaran belanja APBN untuk sektor riset dan sains.'},
+ {k:'E',t:'Membatasi pendaftaran usaha rintisan (startup) lokal di daerah.'}],answer:'A'},
+
+// ---------- BAGIAN B: B/S (id 26-40) ----------
+{id:26,type:'bs',title:'Analisis Pernyataan tentang Kekuatan dan Peluang Bangsa',statements:[
+ {k:'a',t:'Letak Indonesia di persilangan maritim dunia merupakan kelemahan utama geopolitik karena rawan diserang negara tetangga.',ans:'S'},
+ {k:'b',t:'Keberagaman suku, tradisi, dan budaya lokal di Indonesia merupakan modal sosial untuk memperkuat daya tarik pariwisata dan industri kreatif nasional.',ans:'B'},
+ {k:'c',t:'Bonus Demografi secara otomatis menjamin kemakmuran negara tanpa memerlukan investasi pada mutu pendidikan dan kesehatan SDM.',ans:'S'}]},
+{id:27,type:'bs',title:'Analisis Pernyataan tentang Tantangan Ideologi dan Sosial',statements:[
+ {k:'a',t:'Paham individualisme yang tumbuh pesat di era digital berpotensi mengikis budaya gotong royong dan kepedulian sosial masyarakat Indonesia.',ans:'B'},
+ {k:'b',t:'Pancasila bersifat kaku dan tertutup sehingga tidak relevan lagi digunakan sebagai panduan di era industri 4.0 dan AI.',ans:'S'},
+ {k:'c',t:'Penyebaran informasi hoaks berbasis SARA di media sosial merupakan ancaman nyata terhadap integrasi nasional (Sila Ketiga).',ans:'B'}]},
+{id:28,type:'bs',title:'Analisis Pengamalan Sila-Sila Pancasila di Sekolah',statements:[
+ {k:'a',t:'Mempersilakan teman dari keyakinan lain berdoa sebelum belajar adalah pengamalan Sila Ke-1 Pancasila.',ans:'B'},
+ {k:'b',t:'Menolong teman yang terjatuh di lapangan hanya jika teman tersebut berasal dari daerah asal yang sama merupakan penerapan Sila Ke-2 Pancasila.',ans:'S'},
+ {k:'c',t:'Menggunakan produk batik buatan UMKM lokal saat hari seragam sekolah adalah pengamalan Sila Ke-3 Pancasila.',ans:'B'}]},
+{id:29,type:'bs',title:'Analisis Demokrasi dan Keadilan Sosial',statements:[
+ {k:'a',t:'Musyawarah mufakat mengharuskan pendapat ketua atau pimpinan rapat untuk langsung disetujui tanpa perdebatan.',ans:'S'},
+ {k:'b',t:'Pengalokasian beasiswa pendidikan bagi siswa berprestasi dari keluarga kurang mampu mencerminkan nilai Sila Ke-5 Pancasila.',ans:'B'},
+ {k:'c',t:'Menghormati hasil pemungutan suara (voting) Pemilu dengan lapang dada merupakan perwujudan nilai Sila Ke-4 Pancasila.',ans:'B'}]},
+{id:30,type:'bs',title:'Analisis Pengelolaan Sampah dan Lingkungan Hidup',statements:[
+ {k:'a',t:'Tingginya volume sampah makanan (food waste) di Indonesia menunjukkan perlunya penguatan etika kesederhanaan dan keadilan sosial.',ans:'B'},
+ {k:'b',t:'Permasalahan lingkungan hidup adalah tanggung jawab pemerintah sepenuhnya tanpa memerlukan partisipasi aktif warga.',ans:'S'},
+ {k:'c',t:'Membuang sampah pada tempatnya serta melakukan pemilahan sampah daur ulang adalah bentuk nilai praktis Pancasila.',ans:'B'}]},
+{id:31,type:'bs',title:'Analisis Budaya Gotong Royong dan Kebangsaan',statements:[
+ {k:'a',t:'Tradisi gotong royong warga desa membangun jembatan swadaya merupakan manifestasi Sila Ke-3 dan Ke-5 Pancasila.',ans:'B'},
+ {k:'b',t:'Globalisasi mengharuskan bangsa Indonesia menutup diri dari semua kebudayaan asing agar identitas nasional tidak rusak.',ans:'S'},
+ {k:'c',t:'Ketergantungan berlebihan pada barang konsumsi impor memicu lemahnya kedaulatan ekonomi nasional.',ans:'B'}]},
+{id:32,type:'bs',title:'Analisis Literasi Digital dan Antikorupsi',statements:[
+ {k:'a',t:'Perilaku jujur dalam melaporkan keuangan organisasi siswa adalah langkah awal pencegahan korupsi sejak dini.',ans:'B'},
+ {k:'b',t:'Menyebarkan kabar simpang siur yang belum terverifikasi kebenaran di grup WhatsApp diperbolehkan asal bertujuan menghibur.',ans:'S'},
+ {k:'c',t:'Menghargai hak cipta karya digital milik orang lain merupakan cerminan menghormati hak asasi manusia (Sila Ke-2).',ans:'B'}]},
+{id:33,type:'bs',title:'Analisis Ekonomi Maritim dan Kewirausahaan',statements:[
+ {k:'a',t:'Potensi laut Indonesia yang melimpah menjadi kelemahan bangsa karena menyebabkan ketergantungan pada sektor perikanan.',ans:'S'},
+ {k:'b',t:'Pertumbuhan industri kreatif dan rintisan (startup) pemuda merupakan peluang penguat ekonomi nasional di era global.',ans:'B'},
+ {k:'c',t:'Pencegahan eksploitasi hutan secara liar selaras dengan nilai keadilan ekologis dalam Pancasila.',ans:'B'}]},
+{id:34,type:'bs',title:'Analisis Toleransi Beragama di Ruang Publik',statements:[
+ {k:'a',t:'Toleransi beragama berarti meyakini dan menjalankan ritual keagamaan pemeluk agama lain.',ans:'S'},
+ {k:'b',t:'Menjaga ketenangan di sekitar area rumah ibadah saat pemeluk agama lain beribadah merupakan pengamalan Sila Ke-1.',ans:'B'},
+ {k:'c',t:'Memaksa orang lain untuk mengikuti keyakinan agama mayoritas melanggar prinsip kebebasan beragama yang dijamin UUD 1945.',ans:'B'}]},
+{id:35,type:'bs',title:'Analisis Hubungan Internasional dan Pancasila',statements:[
+ {k:'a',t:'Politik luar negeri bebas aktif Indonesia bersumber dari nilai kemanusiaan dan perdamaian dunia Pancasila.',ans:'B'},
+ {k:'b',t:'Indonesia diperbolehkan bergabung dalam aliansi militer ofensif luar negeri untuk menyerang negara tetangga.',ans:'S'},
+ {k:'c',t:'Bantuan kemanusiaan Indonesia untuk korban konflik di Gaza/Palestina adalah bukti nyata penerapan Sila Ke-2 Pancasila.',ans:'B'}]},
+{id:36,type:'bs',title:'Analisis Nilai Dasar, Instrumental, dan Praktis',statements:[
+ {k:'a',t:'Nilai Dasar Pancasila bersifat tetap dan tidak boleh diubah karena memuat cita-cita inti bangsa.',ans:'B'},
+ {k:'b',t:'Pasal-pasal dalam UUD 1945 dan Undang-Undang merupakan wujud dari Nilai Instrumental Pancasila.',ans:'B'},
+ {k:'c',t:'Nilai praktis Pancasila hanya berlaku bagi pejabat negara dan tidak berlaku untuk warga biasa.',ans:'S'}]},
+{id:37,type:'bs',title:'Analisis Tantangan Kesenjangan Ekonomi',statements:[
+ {k:'a',t:'Ketimpangan sosial ekonomi antara wilayah perkotaan dan pedesaan merupakan tantangan dalam mewujudkan Sila Ke-5.',ans:'B'},
+ {k:'b',t:'Pemerataan akses infrastruktur digital di pulau-pulau terluar dapat mengurangi kesenjangan ekonomi masyarakat.',ans:'B'},
+ {k:'c',t:'Pemberian modal usaha bagi UMKM merugikan ekonomi negara karena memicu inflated budget.',ans:'S'}]},
+{id:38,type:'bs',title:'Analisis Etika Penggunaan Sosial Media',statements:[
+ {k:'a',t:'Mengkritik kebijakan pemerintah di media sosial dengan bahasa yang santun dan berbasis data selaras dengan demokrasi Pancasila.',ans:'B'},
+ {k:'b',t:'Melakukan perundungan siber (cyberbullying) terhadap sesama pengguna medsos selaras dengan prinsip kebebasan berpendapat.',ans:'S'},
+ {k:'c',t:'Cross-check informasi kepada sumber resmi sebelum membagikannya merupakan bentuk tanggung jawab moral Pancasila.',ans:'B'}]},
+{id:39,type:'bs',title:'Analisis Kebudayaan Lokal dan Global',statements:[
+ {k:'a',t:'Memperkenalkan pencak silat dan batik ke tingkat dunia adalah contoh penguatan peluang di era globalisasi.',ans:'B'},
+ {k:'b',t:'Generasi muda yang lebih hafal lagu asing dibanding lagu nasional merupakan indikasi menguatnya kecintaan tanah air.',ans:'S'},
+ {k:'c',t:'Inovasi musik daerah yang dikombinasikan dengan musik modern dapat meningkatkan daya tarik budaya bagi pemuda.',ans:'B'}]},
+{id:40,type:'bs',title:'Analisis Penguatan SDM dan Etos Kerja',statements:[
+ {k:'a',t:'Kedisiplinan dan kejujuran adalah dua etos kerja penting untuk mengatasi kelemahan daya saing bangsa.',ans:'B'},
+ {k:'b',t:'Keterampilan digital (digital skills) saja cukup tanpa perlu dibarengi dengan karakter moral berlandaskan Pancasila.',ans:'S'},
+ {k:'c',t:'Semangat belajar sepanjang hayat (lifelong learning) diperlukan agar generasi muda mampu bersaing di pasar kerja global.',ans:'B'}]},
+
+// ---------- BAGIAN C: MCMA (id 41-55) ----------
+{id:41,type:'mcma',text:'Manakah dari opsi berikut yang merupakan KEKUATAN (STRENGTHS) utama yang dimiliki oleh bangsa Indonesia di era global?',options:[
+ {k:'A',t:'Ideologi Pancasila yang mampu mempersatukan keragaman suku dan agama.'},
+ {k:'B',t:'Kekayaan sumber daya alam yang melimpah baik di darat maupun laut.'},
+ {k:'C',t:'Tingkat ketergantungan utang luar negeri yang sangat tinggi.'},
+ {k:'D',t:'Posisi geografis strategis di jalur persilangan perdagangan dunia.'},
+ {k:'E',t:'Tingginya kebiasaan membuang makanan (food waste) di kota besar.'}],answer:['A','B','D']},
+{id:42,type:'mcma',text:'Bentuk tindakan yang mencerminkan pengamalan Sila Ketiga "Persatuan Indonesia" di lingkungan masyarakat majemuk adalah...',options:[
+ {k:'A',t:'Mengutamakan penggunaan bahasa Indonesia saat berkomunikasi antarwarga yang berbeda suku.'},
+ {k:'B',t:'Bangga menggunakan produk-produk buatan usaha mikro kecil menengah (UMKM) dalam negeri.'},
+ {k:'C',t:'Menjaga kerukunan dan saling membantu saat tetangga mengadakan hajatan budaya lokal.'},
+ {k:'D',t:'Membuat geng atau kelompok eksklusif berdasarkan kesamaan kedaerahan di sekolah.'},
+ {k:'E',t:'Menolak berteman dengan siswa yang memiliki latar belakang ras berbeda.'}],answer:['A','B','C']},
+{id:43,type:'mcma',text:'Manakah yang merupakan PELUANG (OPPORTUNITIES) bagi Indonesia akibat dampak globalisasi dan perkembangan teknologi?',options:[
+ {k:'A',t:'Kemudahan akses adopsi teknologi tinggi dan ilmu pengetahuan global untuk efisiensi produksi.'},
+ {k:'B',t:'Peluang pemasaran produk ekonomi kreatif lokal ke pasar manca negara melalui e-commerce.'},
+ {k:'C',t:'Terjadinya krisis moral dan lunturnya nilai kesopanan di kalangan remaja.'},
+ {k:'D',t:'Terbukanya kesempatan beasiswa pendidikan internasional bagi pemuda berprestasi.'},
+ {k:'E',t:'Meningkatnya potensi ancaman siber dan kebocoran data pribadi masyarakat.'}],answer:['A','B','D']},
+{id:44,type:'mcma',text:'Tindakan nyata berikut yang berpotensi melemahkan integritas nasional dan melanggar nilai Pancasila di dunia maya adalah...',options:[
+ {k:'A',t:'Menyebarkan hoaks atau provokasi bertema kebencian SARA.'},
+ {k:'B',t:'Melakukan doxxing atau penyebaran data pribadi orang lain secara ilegal.'},
+ {k:'C',t:'Membuat konten video edukasi tentang kebudayaan dan sejarah perjuangan bangsa.'},
+ {k:'D',t:'Menggunakan akun palsu untuk merundung (bully) seseorang di kolom komentar.'},
+ {k:'E',t:'Menyelenggarakan penggalangan dana kemanusiaan transparan secara daring.'}],answer:['A','B','D']},
+{id:45,type:'mcma',text:'Perilaku yang mencerminkan Sila Keempat Pancasila dalam pengambilan keputusan kelompok di sekolah adalah...',options:[
+ {k:'A',t:'Memberikan kesempatan yang sama kepada setiap anggota untuk menyampaikan pendapat.'},
+ {k:'B',t:'Menghormati dan menerima hasil keputusan musyawarah dengan ikhlas dan penuh tanggung jawab.'},
+ {k:'C',t:'Memaksa anggota kelompok lain untuk menyetujui ide pribadi tanpa didiskusikan.'},
+ {k:'D',t:'Mencari jalan keluar bersama (mufakat) ketika timbul perbedaan pandangan.'},
+ {k:'E',t:'Meninggalkan ruangan rapat secara sepihak saat pendapat pribadi tidak diterima.'}],answer:['A','B','D']},
+{id:46,type:'mcma',text:'Manakah pernyataan di bawah ini yang tergolong sebagai KELEMAHAN (WEAKNESSES) internal bangsa Indonesia?',options:[
+ {k:'A',t:'Rendahnya etos kerja dan produktivitas sebagian sumber daya manusia.'},
+ {k:'B',t:'Pemerataan sarana infrastruktur pendidikan dan internet yang belum seimbang antardaerah.'},
+ {k:'C',t:'Kekayaan keragaman seni budaya lokal yang sangat beraneka ragam.'},
+ {k:'D',t:'Masih terbatasnya penguasaan inovasi riset teknologi bernilai tinggi.'},
+ {k:'E',t:'Luas wilayah laut yang mencapai dua pertiga total wilayah negara.'}],answer:['A','B','D']},
+{id:47,type:'mcma',text:'Perilaku yang mencerminkan pengamalan Sila Pertama "Ketuhanan Yang Maha Esa" di lingkungan sekolah adalah...',options:[
+ {k:'A',t:'Saling menghormati antarteman yang sedang melaksanakan ibadah atau puasa.'},
+ {k:'B',t:'Tidak mengganggu kegiatan keagamaan pemeluk agama lain di sekolah.'},
+ {k:'C',t:'Memaksa teman untuk memeluk agama yang sama dengan keyakinan kita.'},
+ {k:'D',t:'Bekerja sama dalam kegiatan bakti sosial sekolah tanpa membeda-bedakan keyakinan.'},
+ {k:'E',t:'Ejek-mengejek tata cara ibadah agama lain saat diskusi kelas.'}],answer:['A','B','D']},
+{id:48,type:'mcma',text:'Upaya yang selaras dengan nilai Sila Kelima Pancasila untuk mengentaskan kesenjangan sosial ekonomi di masyarakat adalah...',options:[
+ {k:'A',t:'Pemberian akses pendidikan gratis berkualitas bagi anak-anak keluarga pra-sejahtera.'},
+ {k:'B',t:'Penyediaan fasilitas kesehatan yang layak dan terjangkau di daerah terpencil.'},
+ {k:'C',t:'Pemberian fasilitas pajak mewah bagi barang-barang konsumsi impor bermerek.'},
+ {k:'D',t:'Pelatihan wirausaha gratis bagi pemuda dan pelaku UMKM pedesaan.'},
+ {k:'E',t:'Penumpukan aset kekayaan publik di tangan kelompok pengusaha tertentu saja.'}],answer:['A','B','D']},
+{id:49,type:'mcma',text:'Apa saja tantangan global di bidang lingkungan hidup yang memerlukan penerapan nilai kemanusiaan dan keadilan Pancasila?',options:[
+ {k:'A',t:'Ancaman krisis perubahan iklim (climate change) dan pemanasan global.'},
+ {k:'B',t:'Pencemaran lingkungan akibat penimbunan sampah plastik dan sisa makanan.'},
+ {k:'C',t:'Deforestasi liar yang memicu bencana banjir dan hilangnya keanekaragaman hayati.'},
+ {k:'D',t:'Peningkatan jumlah wisatawan asing yang berkunjung ke destinasi lokal.'},
+ {k:'E',t:'Pengembangan energi terbarukan ramah lingkungan seperti tenaga surya dan angin.'}],answer:['A','B','C']},
+{id:50,type:'mcma',text:'Ciri-ciri utama dari "Nilai Praktis" Pancasila adalah...',options:[
+ {k:'A',t:'Bersifat nyata dan diwujudkan secara langsung dalam aksi kehidupan sehari-hari.'},
+ {k:'B',t:'Dapat berkembang dan menyesuaikan dengan dinamika tuntutan perkembangan zaman.'},
+ {k:'C',t:'Terdapat pada pembukaan UUD 1945 dan bersifat abadi tidak boleh diubah sama sekali.'},
+ {k:'D',t:'Merupakan realisasi dari nilai dasar dan nilai instrumental Pancasila.'},
+ {k:'E',t:'Hanya berlaku untuk lembaga tinggi negara dan tidak berlaku bagi rakyat biasa.'}],answer:['A','B','D']},
+{id:51,type:'mcma',text:'Manakah tindakan yang menunjukkan gaya hidup sederhana dan antikorupsi sesuai nilai Pancasila?',options:[
+ {k:'A',t:'Membeli barang sesuai kebutuhan prioritas dan tidak bersikap konsumtif/pamer (flexing).'},
+ {k:'B',t:'Jujur dan teliti dalam membuat laporan realisasi anggaran dana kegiatan siswa.'},
+ {k:'C',t:'Memanfaatkan fasilitas komputer sekolah untuk membuka usaha pribadi tanpa izin.'},
+ {k:'D',t:'Menolak tawaran suap atau tip saat mengemban tugas kepemimpinan di organisasi.'},
+ {k:'E',t:'Meminta bagian komisi secara rahasia dari penyedia barang acara sekolah.'}],answer:['A','B','D']},
+{id:52,type:'mcma',text:'Keuntungan geografis Indonesia sebagai negara kepulauan (archipelagic state) antara lain...',options:[
+ {k:'A',t:'Menjadi perlintasan jalur pelayaran transit ekspor-impor dunia.'},
+ {k:'B',t:'Memiliki kekayaan potensi perikanan dan energi maritim yang melimpah.'},
+ {k:'C',t:'Mempunyai variasi destinasi keindahan alam untuk pariwisata bahari.'},
+ {k:'D',t:'Sering mengalami musim salju ekstrim yang menghambat perhubungan udara.'},
+ {k:'E',t:'Terisolasinya wilayah Indonesia dari interaksi kebudayaan bangsa lain.'}],answer:['A','B','C']},
+{id:53,type:'mcma',text:'Langkah strategis agar Pancasila tetap menjadi Filter yang efektif di tengah derasnya arus globalisasi digital adalah...',options:[
+ {k:'A',t:'Menguatkan literasi digital berwawasan Pancasila di seluruh tingkatan pendidikan.'},
+ {k:'B',t:'Memperluas ruang diskusi kritis dan kampanye positif nilai karakter Pancasila di medsos.'},
+ {k:'C',t:'Menutup akses seluruh jaringan internet luar negeri di Indonesia secara permanen.'},
+ {k:'D',t:'Meningkatkan kualitas konten lokal bernilai budaya tinggi yang menarik bagi pemuda.'},
+ {k:'E',t:'Melarang pemuda belajar bahasa asing di sekolah maupun luar sekolah.'}],answer:['A','B','D']},
+{id:54,type:'mcma',text:'Tantangan globalisasi di bidang budaya yang dapat mengancam identitas nasional Indonesia adalah...',options:[
+ {k:'A',t:'Gaya hidup hedonisme (mengutamakan kesenangan duniawi semata).'},
+ {k:'B',t:'Konsumerisme berlebihan (membeli barang tanpa pertimbangan fungsi).'},
+ {k:'C',t:'Individualisme (mengejar kepentingan pribadi tanpa mempedulikan lingkungan sosial).'},
+ {k:'D',t:'Semangat gotong royong dan kepedulian sosial antarwarga desa.'},
+ {k:'E',t:'Pelestarian tradisi dan kearifan lokal oleh kelompok pemuda kreatif.'}],answer:['A','B','C']},
+{id:55,type:'mcma',text:'Penerapan nilai "Kemanusiaan yang Adil dan Beradab" dalam lingkup pergaulan antarbangsa tercermin dari...',options:[
+ {k:'A',t:'Menghargai kesetaraan derajat dan hak asasi setiap bangsa di dunia.'},
+ {k:'B',t:'Memberikan bantuan kemanusiaan kepada korban bencana alam/konflik di negara lain.'},
+ {k:'C',t:'Menolak segala bentuk penjajahan dan penindasan suatu bangsa atas bangsa lain.'},
+ {k:'D',t:'Memaksa negara tetangga untuk tunduk pada regulasi perdagangan dalam negeri kita.'},
+ {k:'E',t:'Mendukung penjajahan wilayah demi ekspansi ekonomi nasional.'}],answer:['A','B','C']},
+];
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let state = {
+  screen:'login', // login | quiz | result | teacher
+  nama:'',
+  kelas:'',
+  questions:[],   // 30 randomly picked questions (renumbered)
+  answers:{},     // qId -> answer data
+  current:0,
+  startedAt:null,
+  lastResult:null,
+  tabSwitchCount:0,
+  autoSubmittedReason:null,
+  showNavigator:false
+};
+
+const TIME_LIMIT_SEC = 40*60; // 40 menit pengerjaan
+let timerHandle = null;
+
+function formatTime(sec){
+  const s = Math.max(0, sec);
+  const m = Math.floor(s/60);
+  const r = s%60;
+  return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0');
+}
+
+function startTimer(){
+  clearInterval(timerHandle);
+  tickTimer(); // update segera saat mulai
+  timerHandle = setInterval(tickTimer, 1000);
+}
+
+function stopTimer(){
+  clearInterval(timerHandle);
+  timerHandle = null;
+}
+
+function tickTimer(){
+  if(state.screen !== 'quiz'){ stopTimer(); return; }
+  const elapsed = Math.floor((Date.now()-state.startedAt)/1000);
+  const remaining = TIME_LIMIT_SEC - elapsed;
+  const el = document.getElementById('timerDisplay');
+  if(remaining<=0){
+    stopTimer();
+    if(el) el.textContent = '00:00';
+    state.autoSubmittedReason = 'time';
+    finishExam(true);
+    return;
+  }
+  if(el){
+    el.textContent = formatTime(remaining);
+    el.classList.toggle('warn', remaining<=300);
+  }
+}
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+/* =========================================================
+   MATRIKS SPESIFIKASI PAKET SOAL (mengikuti standar TKA Pusmendik)
+   Komposisi bentuk soal DIKUNCI agar setiap siswa mendapat jumlah
+   PG / B-S / MCMA yang persis sama -> skor maksimal & beban waktu
+   antar-paket setara. Yang diacak HANYA urutan soal dalam tiap
+   bentuk (bukan komposisinya).
+   ========================================================= */
+const QUESTION_MATRIX = {
+  pg:   16, // Pilihan Ganda sederhana (~53%)
+  bs:   8,  // PG Kompleks Kategori Benar/Salah (~27%)
+  mcma: 6   // PG Kompleks MCMA / Pilihan Multi (~20%)
+};
+
+const ALPHABET = ['A','B','C','D','E','F','G','H'];
+
+/* Mengembalikan SALINAN soal dengan urutan opsi (PG/MCMA) atau urutan
+   pernyataan (B-S) diacak, lalu opsi/pernyataan diberi label ulang
+   A, B, C, ... sesuai posisi barunya. Kunci jawaban ikut dipetakan
+   ke label baru supaya tetap benar. Soal asli di BANK tidak diubah
+   (supaya siswa berikutnya tetap dapat kolam soal yang utuh & acak lagi). */
+function randomizeOptions(q){
+  if(q.type === 'pg'){
+    const shuffledOpts = shuffle(q.options);
+    const relabeled = shuffledOpts.map((o,i)=>({k:ALPHABET[i], t:o.t}));
+    const correctIdx = shuffledOpts.findIndex(o=>o.k===q.answer);
+    return Object.assign({}, q, { options: relabeled, answer: ALPHABET[correctIdx] });
+  }
+  if(q.type === 'mcma'){
+    const shuffledOpts = shuffle(q.options);
+    const oldToNew = {};
+    const relabeled = shuffledOpts.map((o,i)=>{ oldToNew[o.k] = ALPHABET[i]; return {k:ALPHABET[i], t:o.t}; });
+    const newAnswer = q.answer.map(k=>oldToNew[k]).sort();
+    return Object.assign({}, q, { options: relabeled, answer: newAnswer });
+  }
+  if(q.type === 'bs'){
+    const shuffledStatements = shuffle(q.statements);
+    const relabeled = shuffledStatements.map((s,i)=>({k:ALPHABET[i], t:s.t, ans:s.ans}));
+    return Object.assign({}, q, { statements: relabeled });
+  }
+  return q;
+}
+
+function pickQuestions(){
+  const byType = { pg: [], bs: [], mcma: [] };
+  BANK.forEach(q => byType[q.type].push(q));
+
+  const picked = [];
+  for(const type of ['pg','bs','mcma']){
+    const need = QUESTION_MATRIX[type];
+    const pool = byType[type];
+    if(pool.length < need){
+      console.error(`Bank soal ${type} kurang dari ${need} butir (tersedia ${pool.length}).`);
+    }
+    picked.push(...shuffle(pool).slice(0, need).map(randomizeOptions));
+  }
+  // Urutan bagian tetap Bagian A (PG) -> B (B-S) -> C (MCMA) sesuai blueprint,
+  // hanya urutan soal DALAM tiap bagian & urutan opsi/pernyataan yang diacak.
+  return picked;
+}
+
+/* =========================================================
+   SCORING
+   ========================================================= */
+function scoreQuestion(q, ans){
+  if(q.type==='pg'){
+    return {max:1, earned:(ans===q.answer)?1:0};
+  }
+  if(q.type==='bs'){
+    let earned=0;
+    q.statements.forEach(s=>{
+      if(ans && ans[s.k]===s.ans) earned++;
+    });
+    return {max:3, earned};
+  }
+  if(q.type==='mcma'){
+    const sel = (ans||[]).slice().sort().join(',');
+    const cor = q.answer.slice().sort().join(',');
+    return {max:1, earned:(sel===cor)?1:0};
+  }
+}
+
+function computeResult(){
+  let maxTotal=0, earnedTotal=0;
+  let bySection = {pg:{max:0,earned:0,count:0}, bs:{max:0,earned:0,count:0}, mcma:{max:0,earned:0,count:0}};
+  state.questions.forEach(q=>{
+    const r = scoreQuestion(q, state.answers[q.id]);
+    maxTotal += r.max; earnedTotal += r.earned;
+    bySection[q.type].max += r.max;
+    bySection[q.type].earned += r.earned;
+    bySection[q.type].count += 1;
+  });
+  const pct = maxTotal>0 ? Math.round((earnedTotal/maxTotal)*1000)/10 : 0;
+  return {maxTotal, earnedTotal, pct, bySection};
+}
+
+/* =========================================================
+   RENDERING
+   ========================================================= */
+const app = document.getElementById('app');
+
+function render(){
+  if(state.screen==='login') return renderLogin();
+  if(state.screen==='quiz') return renderQuiz();
+  if(state.screen==='result') return renderResult();
+  if(state.screen==='teacher') return renderTeacher();
+}
+
+function renderLogin(){
+  app.innerHTML = `
+    <div class="card">
+      <h2 class="section-title">Mulai Ulangan</h2>
+      <p class="sub">Bab 1 — Kekuatan, Peluang, Kelemahan, Tantangan Bangsa Indonesia &amp; Nilai-nilai Pancasila. Setiap siswa mendapat paket 30 soal dengan komposisi bentuk soal yang <strong>sama persis</strong> (16 PG, 8 B-S, 6 MCMA) — hanya urutan soal dan susunan paketnya yang diacak, sehingga tantangan tiap siswa tetap setara. Waktu pengerjaan 40 menit dan mulai berjalan begitu kamu menekan tombol "Mulai Ujian".</p>
+      <label class="field-label">Nama Lengkap</label>
+      <input type="text" id="inpNama" placeholder="Tulis nama lengkap kamu" value="${escapeAttr(state.nama)}">
+      <label class="field-label">Kelas</label>
+      <input type="text" id="inpKelas" placeholder="Contoh: XII IPS 1" value="${escapeAttr(state.kelas)}">
+      <div class="info-line">
+        <span class="info-chip">16 PG · 8 B-S · 6 MCMA (30 soal)</span>
+        <span class="info-chip">⏱ Waktu 40 menit</span>
+        <span class="info-chip">Nilai tersimpan otomatis</span>
+      </div>
+      <button class="btn-primary" id="btnStart">Mulai Ujian</button>
+    </div>
+  `;
+  document.getElementById('btnStart').onclick = ()=>{
+    const nama = document.getElementById('inpNama').value.trim();
+    const kelas = document.getElementById('inpKelas').value.trim();
+    if(!nama || !kelas){
+      alert('Mohon isi Nama dan Kelas terlebih dahulu.');
+      return;
+    }
+    state.nama = nama;
+    state.kelas = kelas;
+    state.questions = pickQuestions();
+    state.answers = {};
+    state.current = 0;
+    state.startedAt = Date.now();
+    state.tabSwitchCount = 0;
+    state.autoSubmittedReason = null;
+    state.showNavigator = false;
+    state.screen = 'quiz';
+    render();
+    startTimer();
+  };
+}
+
+function escapeAttr(s){
+  return (s||'').replace(/"/g,'&quot;');
+}
+function escapeHtml(s){
+  return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function renderQuiz(){
+  const total = state.questions.length;
+  const idx = state.current;
+  const q = state.questions[idx];
+  const answeredCount = state.questions.filter(qq=>isAnswered(qq)).length;
+  const progressPct = Math.round((answeredCount/total)*100);
+
+  let bodyHtml = '';
+  if(q.type==='pg'){
+    const sel = state.answers[q.id];
+    bodyHtml = `<div class="qmeta">Pilihan Ganda</div>
+      <div class="qtext">${escapeHtml(q.text)}</div>
+      ${q.options.map(o=>`
+        <div class="opt ${sel===o.k?'selected':''}" data-k="${o.k}">
+          <input type="radio" name="pg" ${sel===o.k?'checked':''} readonly>
+          <span class="opt-key">${o.k}.</span><span>${escapeHtml(o.t)}</span>
+        </div>`).join('')}`;
+  } else if(q.type==='bs'){
+    const sel = state.answers[q.id] || {};
+    bodyHtml = `<div class="qmeta">Pilihan Ganda Kompleks (Benar/Salah)</div>
+      <div class="qtext"><strong>${escapeHtml(q.title)}</strong><br>Tentukan status setiap pernyataan berikut:</div>
+      ${q.statements.map(s=>`
+        <div class="bs-block">
+          <div class="bs-text"><strong>${s.k}.</strong> ${escapeHtml(s.t)}</div>
+          <div class="bs-choices">
+            <div class="bs-choice ${sel[s.k]==='B'?'selected-benar':''}" data-sub="${s.k}" data-val="B">Benar</div>
+            <div class="bs-choice ${sel[s.k]==='S'?'selected-salah':''}" data-sub="${s.k}" data-val="S">Salah</div>
+          </div>
+        </div>`).join('')}`;
+  } else if(q.type==='mcma'){
+    const sel = state.answers[q.id] || [];
+    bodyHtml = `<div class="qmeta">Multiple Choice Multi-Answer (Jawaban bisa lebih dari satu)</div>
+      <div class="qtext">${escapeHtml(q.text)}</div>
+      ${q.options.map(o=>`
+        <div class="opt ${sel.includes(o.k)?'selected':''}" data-k="${o.k}" data-multi="1">
+          <input type="checkbox" ${sel.includes(o.k)?'checked':''} readonly>
+          <span class="opt-key">${o.k}.</span><span>${escapeHtml(o.t)}</span>
+        </div>`).join('')}`;
+  }
+
+  const navPanelHtml = state.showNavigator ? `
+    <div class="qnav-panel">
+      <div class="qnav-panel-title">Menu Soal — klik nomor untuk langsung menuju soal tersebut</div>
+      <div class="qnav-grid">
+        ${state.questions.map((qq,i)=>`
+          <div class="qnav-btn ${i===idx?'current':(isAnswered(qq)?'answered':'')}" data-idx="${i}">${i+1}</div>
+        `).join('')}
+      </div>
+      <div class="qnav-legend">
+        <div class="qnav-legend-item"><span class="qnav-legend-swatch current"></span>Sedang dikerjakan</div>
+        <div class="qnav-legend-item"><span class="qnav-legend-swatch answered"></span>Sudah dijawab</div>
+        <div class="qnav-legend-item"><span class="qnav-legend-swatch"></span>Belum dijawab</div>
+      </div>
+    </div>
+  ` : '';
+
+  app.innerHTML = `
+    <div class="quiz-head">
+      <div class="quiz-student"><b>${escapeHtml(state.nama)}</b> — ${escapeHtml(state.kelas)}</div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="quiz-student">Soal ${idx+1} / ${total}</div>
+        <div class="timer-badge" id="timerDisplay">40:00</div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--ink-soft);margin:-4px 0 10px;">Jangan tinggalkan atau berpindah tab selama ulangan berlangsung — sistem mendeteksi perpindahan tab dan dapat mengumpulkan jawaban secara otomatis.</p>
+    <div class="progress-track"><div class="progress-fill" style="width:${progressPct}%"></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:-16px 0 18px;">
+      <span style="font-size:12.5px;color:var(--ink-soft);">${answeredCount} dari ${total} soal terjawab</span>
+      <button class="qnav-toggle" id="btnToggleNav">${state.showNavigator ? 'Sembunyikan Menu Soal' : 'Menu Soal'}</button>
+    </div>
+    ${navPanelHtml}
+    <div class="qcard">${bodyHtml}</div>
+    <div class="nav-row">
+      <button class="btn-secondary" id="btnPrev" ${idx===0?'disabled':''}>&larr; Sebelumnya</button>
+      ${idx<total-1
+        ? `<button class="btn-primary" id="btnNext">Selanjutnya &rarr;</button>`
+        : `<button class="btn-primary" id="btnFinish">Selesai &amp; Kumpulkan</button>`}
+    </div>
+  `;
+
+  // set nilai timer segera (tanpa menunggu interval berikutnya)
+  const elapsedNow = Math.floor((Date.now()-state.startedAt)/1000);
+  const remainingNow = TIME_LIMIT_SEC - elapsedNow;
+  const timerEl = document.getElementById('timerDisplay');
+  if(timerEl){
+    timerEl.textContent = formatTime(remainingNow);
+    timerEl.classList.toggle('warn', remainingNow<=300);
+  }
+
+  const btnToggleNav = document.getElementById('btnToggleNav');
+  if(btnToggleNav) btnToggleNav.onclick = ()=>{ state.showNavigator = !state.showNavigator; render(); };
+
+  app.querySelectorAll('.qnav-btn').forEach(el=>{
+    el.onclick = ()=>{ state.current = parseInt(el.dataset.idx,10); render(); };
+  });
+
+  // bind interactions
+  if(q.type==='pg'){
+    app.querySelectorAll('.opt').forEach(el=>{
+      el.onclick = ()=>{ state.answers[q.id] = el.dataset.k; render(); };
+    });
+  } else if(q.type==='mcma'){
+    app.querySelectorAll('.opt').forEach(el=>{
+      el.onclick = ()=>{
+        const cur = new Set(state.answers[q.id]||[]);
+        const k = el.dataset.k;
+        if(cur.has(k)) cur.delete(k); else cur.add(k);
+        state.answers[q.id] = Array.from(cur);
+        render();
+      };
+    });
+  } else if(q.type==='bs'){
+    app.querySelectorAll('.bs-choice').forEach(el=>{
+      el.onclick = ()=>{
+        const cur = state.answers[q.id] || {};
+        cur[el.dataset.sub] = el.dataset.val;
+        state.answers[q.id] = cur;
+        render();
+      };
+    });
+  }
+
+  const btnPrev = document.getElementById('btnPrev');
+  if(btnPrev) btnPrev.onclick = ()=>{ state.current--; render(); };
+  const btnNext = document.getElementById('btnNext');
+  if(btnNext) btnNext.onclick = ()=>{ state.current++; render(); };
+  const btnFinish = document.getElementById('btnFinish');
+  if(btnFinish) btnFinish.onclick = finishExam;
+}
+
+function isAnswered(q){
+  const a = state.answers[q.id];
+  if(q.type==='pg') return !!a;
+  if(q.type==='mcma') return a && a.length>0;
+  if(q.type==='bs') return a && q.statements.every(s=>a[s.k]);
+  return false;
+}
+
+async function finishExam(force){
+  stopTimer();
+  const total = state.questions.length;
+  const answeredCount = state.questions.filter(isAnswered).length;
+  if(!force && answeredCount < total){
+    const ok = confirm(`Masih ada ${total-answeredCount} soal yang belum dijawab lengkap. Tetap kumpulkan sekarang?`);
+    if(!ok) return;
+  }
+  const result = computeResult();
+  state.lastResult = result;
+  state.screen = 'result';
+  render();
+
+  // simpan ke storage bersama (shared) supaya bisa direkap guru
+  const record = {
+    nama: state.nama,
+    kelas: state.kelas,
+    waktu: new Date().toISOString(),
+    durasiMenit: state.startedAt ? Math.round((Date.now()-state.startedAt)/60000) : null,
+    skor: result.pct,
+    benar: result.earnedTotal,
+    maksimal: result.maxTotal,
+    jumlahSoal: state.questions.length,
+    idSoal: state.questions.map(q=>q.id),
+    jumlahKeluarTab: state.tabSwitchCount,
+    dikumpulkanOtomatis: !!force
+  };
+  const key = 'hasil:' + Date.now() + '_' + Math.random().toString(36).slice(2,8);
+  try{
+    await window.storage.set(key, JSON.stringify(record), true);
+  }catch(e){
+    console.error('Gagal menyimpan hasil (cadangan lokal):', e);
+  }
+
+  // Kirim juga ke Google Spreadsheet guru melalui Apps Script Web App
+  const SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycby_E6uqPrrQaDoQHuGmYYdJvddccrH0mp04frF0AA6y5Tt95284aCN45d3IzwAoBciE/exec';
+  try{
+    await fetch(SHEET_WEBHOOK_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(record)
+    });
+  }catch(e){
+    console.error('Gagal mengirim ke spreadsheet guru:', e);
+  }
+}
+
+function renderResult(){
+  const r = state.lastResult;
+  const autoNote = state.autoSubmittedReason === 'tab'
+    ? `<div class="saved-note" style="background:rgba(166,54,44,0.08);border-color:rgba(166,54,44,0.3);color:var(--red-no);margin-bottom:10px;">Ulangan ini dikumpulkan otomatis karena kamu terdeteksi keluar dari halaman ulangan lebih dari sekali.</div>`
+    : state.autoSubmittedReason === 'time'
+    ? `<div class="saved-note" style="background:rgba(184,137,43,0.1);border-color:rgba(184,137,43,0.35);color:var(--gold);margin-bottom:10px;">Waktu pengerjaan 40 menit telah habis. Ulangan ini dikumpulkan otomatis.</div>`
+    : '';
+  app.innerHTML = `
+    <div class="card">
+      ${autoNote}
+      <div class="score-label">Nilai Akhir</div>
+      <div class="score-big">${r.pct}</div>
+      <p class="sub" style="margin-top:8px;">${escapeHtml(state.nama)} — ${escapeHtml(state.kelas)} · ${r.earnedTotal} dari ${r.maxTotal} poin</p>
+      <div class="breakdown">
+        <div class="bd-item"><div class="n">${r.bySection.pg.earned}/${r.bySection.pg.max}</div><div class="l">Pilihan Ganda (${r.bySection.pg.count} soal)</div></div>
+        <div class="bd-item"><div class="n">${r.bySection.bs.earned}/${r.bySection.bs.max}</div><div class="l">B-S Kompleks (${r.bySection.bs.count} soal)</div></div>
+        <div class="bd-item"><div class="n">${r.bySection.mcma.earned}/${r.bySection.mcma.max}</div><div class="l">MCMA (${r.bySection.mcma.count} soal)</div></div>
+      </div>
+      <div class="saved-note">Hasil ulangan sudah tersimpan dan otomatis terkirim ke spreadsheet guru.</div>
+    </div>
+  `;
+}
+
+/* =========================================================
+   DETEKSI PINDAH TAB / KELUAR LAYAR SAAT UJIAN
+   Percobaan ke-1: peringatan. Percobaan ke-2 dst: auto-submit.
+   ========================================================= */
+document.addEventListener('visibilitychange', ()=>{
+  if(state.screen !== 'quiz') return;
+  if(document.hidden){
+    state.tabSwitchCount++;
+  } else {
+    if(state.tabSwitchCount === 1){
+      alert('Peringatan: kamu terdeteksi keluar dari halaman ulangan.\nJika ini terjadi lagi, jawabanmu akan otomatis dikumpulkan.');
+    } else if(state.tabSwitchCount >= 2){
+      state.autoSubmittedReason = 'tab';
+      finishExam(true);
+    }
+  }
+});
+
+
+async function loadAllResults(){
+  try{
+    const listRes = await window.storage.list('hasil:', true);
+    const keys = listRes ? listRes.keys : [];
+    const records = [];
+    for(const k of keys){
+      try{
+        const res = await window.storage.get(k, true);
+        if(res && res.value){
+          records.push(JSON.parse(res.value));
+        }
+      }catch(e){ /* skip unreadable key */ }
+    }
+    records.sort((a,b)=> new Date(b.waktu) - new Date(a.waktu));
+    return records;
+  }catch(e){
+    console.error('Gagal memuat rekap:', e);
+    return [];
+  }
+}
+
+function toCSV(records){
+  const header = ['Nama','Kelas','Waktu','Skor (%)','Benar','Maksimal','Jumlah Soal','Durasi (menit)','Jumlah Keluar Tab','Auto-Submit'];
+  const rows = records.map(r=>[
+    r.nama, r.kelas, r.waktu, r.skor, r.benar, r.maksimal, r.jumlahSoal, r.durasiMenit, r.jumlahKeluarTab||0, r.dikumpulkanOtomatis?'Ya':'Tidak'
+  ]);
+  const esc = v => `"${String(v==null?'':v).replace(/"/g,'""')}"`;
+  return [header, ...rows].map(row=>row.map(esc).join(',')).join('\n');
+}
+
+async function renderTeacher(){
+  app.innerHTML = `
+    <div class="card">
+      <h2 class="section-title">Rekap Nilai Siswa</h2>
+      <p class="sub">Data disimpan bersama (shared) dari semua siswa yang mengerjakan ulangan ini di perangkat mereka masing-masing. Unduh CSV untuk membuka di Excel / Google Sheets.</p>
+      <div class="teacher-toolbar">
+        <button class="btn-secondary" id="btnBack">&larr; Kembali</button>
+        <button class="btn-secondary" id="btnRefresh">Muat Ulang</button>
+        <button class="btn-primary" id="btnCSV">Unduh CSV (Spreadsheet)</button>
+      </div>
+      <div id="teacherTableWrap"><p class="empty-note">Memuat data...</p></div>
+      <div class="shared-warning">Catatan: data hasil ulangan bersifat bersama (shared) — dapat dilihat oleh siapa pun yang membuka file ini.</div>
+    </div>
+  `;
+  document.getElementById('btnBack').onclick = ()=>{
+    if(window.location.hash) history.replaceState(null,'',window.location.pathname+window.location.search);
+    state.screen = state.lastResult ? 'result' : 'login';
+    render();
+  };
+  document.getElementById('btnRefresh').onclick = renderTeacher;
+
+  const records = await loadAllResults();
+  const wrap = document.getElementById('teacherTableWrap');
+  if(!wrap) return; // user navigated away before load finished
+
+  if(records.length===0){
+    wrap.innerHTML = `<p class="empty-note">Belum ada hasil ulangan yang masuk.</p>`;
+  } else {
+    wrap.innerHTML = `
+      <table>
+        <thead><tr>
+          <th>Nama</th><th>Kelas</th><th>Waktu</th><th>Skor</th><th>Benar/Maks</th><th>Durasi</th><th>Keluar Tab</th>
+        </tr></thead>
+        <tbody>
+          ${records.map(r=>`
+            <tr>
+              <td>${escapeHtml(r.nama)}</td>
+              <td>${escapeHtml(r.kelas)}</td>
+              <td>${new Date(r.waktu).toLocaleString('id-ID')}</td>
+              <td><strong>${r.skor}</strong></td>
+              <td>${r.benar}/${r.maksimal}</td>
+              <td>${r.durasiMenit!=null ? r.durasiMenit+' mnt' : '-'}</td>
+              <td>${r.jumlahKeluarTab!=null ? r.jumlahKeluarTab : 0}${r.dikumpulkanOtomatis ? ' (auto)' : ''}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    `;
+  }
+
+  document.getElementById('btnCSV').onclick = ()=>{
+    const csv = toCSV(records);
+    const blob = new Blob(["\uFEFF"+csv], {type:'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'rekap_nilai_pancasila_bab1.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+}
+
+// Akses rekap guru disembunyikan dari tampilan siswa.
+// Guru membuka rekap dengan menambahkan #guru di akhir URL file ini lalu memuat ulang halaman.
+function checkTeacherRoute(){
+  if(window.location.hash.replace('#','').toLowerCase()==='guru'){
+    state.screen = 'teacher';
+  }
+}
+window.addEventListener('hashchange', ()=>{
+  checkTeacherRoute();
+  render();
+});
+checkTeacherRoute();
+render();
+</script>
+</body>
+</html>
